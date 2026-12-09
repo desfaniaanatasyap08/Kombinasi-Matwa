@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Ular Tangga Kombinasi - Matematika XII</title>
+<meta name="claude:search" content="Game edukasi ular tangga untuk Matematika Wajib kelas XII materi Kombinasi. Pemain mengisi biodata, melempar dadu, menjawab soal pilihan ganda A sampai E, membaca materi, mencoba simulasi C(n,r), mengisi refleksi, dan melihat papan peringkat. Mirip permainan snakes and ladders edukatif.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f3f0ff;--card:#fff;--tx:#1f2340;--mu:#5d6385;--pr:#6c4cf1;--pr2:#ff6b9d;--ok:#16a34a;--no:#dc2626;--bd:#ddd8f5;--c0:#fff8e1;--c1:#e3f6ff;--cq:#ffe0f0;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141428;--card:#1f1f3d;--tx:#eceaff;--mu:#a9a8d0;--bd:#38386a;--c0:#2d2a4a;--c1:#24304d;--cq:#4a2a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141428;--card:#1f1f3d;--tx:#eceaff;--mu:#a9a8d0;--bd:#38386a;--c0:#2d2a4a;--c1:#24304d;--cq:#4a2a4a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--pr);z-index:10}
+header{background:linear-gradient(120deg,var(--pr),var(--pr2));color:#fff;padding:14px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:9}
+header h1{margin:0 0 8px;font-size:1.2rem}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+nav button{flex:none;border:0;border-radius:99px;padding:6px 14px;background:rgba(255,255,255,.22);color:#fff;font-weight:600;cursor:pointer}
+nav button.on{background:#fff;color:var(--pr)}
+main{max-width:980px;margin:0 auto;padding:16px}
+.view{display:none}.view.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(80,60,160,.08)}
+h2{margin:.1em 0 .5em;color:var(--pr)}
+.btn{border:0;border-radius:12px;padding:10px 18px;font-weight:700;font-size:1rem;cursor:pointer;background:var(--pr);color:#fff}
+.btn.alt{background:var(--pr2)}.btn.gh{background:transparent;color:var(--pr);border:2px solid var(--pr)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+input,select,textarea{width:100%;padding:10px;border-radius:10px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+label{display:block;font-weight:600;margin:10px 0 4px}
+.err{color:var(--no);font-weight:600;min-height:1.4em}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.goal{display:flex;gap:10px;align-items:flex-start}.goal b{font-size:1.6rem}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 6px;text-align:center}
+.fr i{font-style:normal;padding:0 6px}.fr i:first-child{border-bottom:2px solid currentColor}
+.formula{font-size:1.25rem;text-align:center;padding:12px;background:var(--bg);border-radius:12px;margin:10px 0}
+.game{display:grid;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(240px,1fr)}
+@media(max-width:760px){.game{grid-template-columns:1fr}}
+.boardw{position:relative;width:100%;max-width:600px;margin:auto;aspect-ratio:1;border-radius:14px;overflow:hidden;border:3px solid var(--pr)}
+.boardw svg{width:100%;height:100%;display:block}
+.token{position:absolute;width:7.5%;aspect-ratio:1;border-radius:50%;background:var(--pr);color:#fff;border:3px solid #fff;display:grid;place-items:center;font-weight:800;font-size:clamp(9px,2.4vw,16px);transform:translate(-50%,-50%);transition:left .3s,top .3s;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:2}
+.token.slow{transition:left 1s,top 1s}
+.cellq{fill:var(--cq)}.c0{fill:var(--c0)}.c1{fill:var(--c1)}
+.dice{font-size:80px;line-height:1;text-align:center;user-select:none}
+.dice.spin{animation:sp .35s linear infinite}
+@keyframes sp{to{transform:rotate(360deg) scale(1.1)}}
+.stat{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700;margin:8px 0}
+.log{background:var(--bg);border-radius:10px;padding:10px;min-height:70px;font-size:.95rem}
+.fx{animation:pop .6s}@keyframes pop{30%{transform:scale(1.04);box-shadow:0 0 0 6px var(--pr2)}}
+.modal{position:fixed;inset:0;background:rgba(10,10,30,.6);display:none;align-items:center;justify-content:center;padding:14px;z-index:20}
+.modal.on{display:flex}
+.mbox{background:var(--card);border-radius:18px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto;border:2px solid var(--pr)}
+.opt{display:block;width:100%;text-align:left;margin:7px 0;padding:10px 12px;border-radius:10px;border:2px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;cursor:pointer}
+.opt.ok{border-color:var(--ok);background:rgba(22,163,74,.18)}.opt.no{border-color:var(--no);background:rgba(220,38,38,.18)}
+.chip{display:inline-block;margin:3px;padding:4px 10px;border-radius:99px;background:var(--bg);border:2px solid var(--pr);font-weight:700}
+table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid var(--bd);text-align:left}
+.tbl{overflow-x:auto}
+.mu{color:var(--mu)}
+</style>
+</head>
+<body>
+<header>
+<h1>🐍🪜 Ular Tangga Kombinasi <span style="font-weight:400;font-size:.85rem">Matematika Wajib XII</span></h1>
+<nav id="nav">
+<button data-v="home" class="on">🏠 Beranda</button><button data-v="goal">🎯 Tujuan</button><button data-v="mat">📘 Materi</button><button data-v="sim">🧪 Simulasi</button><button data-v="prac">✏️ Latihan</button><button data-v="game">🎲 Main</button><button data-v="refl">💭 Refleksi</button><button data-v="lb">🏆 Peringkat</button>
+</nav>
+</header>
+<main>
+
+<section class="view on" id="v-home">
+<div class="card">
+<h2>Selamat datang, Pejuang Kombinasi!</h2>
+<p>Lempar dadu, naiki tangga, hindari ular, dan jawab soal di kotak bertanda <b>?</b> untuk mengumpulkan poin.</p>
+<label for="nm">Nama</label><input id="nm" maxlength="40" placeholder="Contoh: Budi Santoso">
+<label for="kl">Kelas</label><input id="kl" maxlength="20" placeholder="Contoh: XII MIPA 1" list="kls">
+<datalist id="kls"><option value="XII MIPA 1"><option value="XII MIPA 2"><option value="XII IPS 1"><option value="XII IPS 2"><option value="Kelas XII"></datalist>
+<div class="err" id="err"></div>
+<button class="btn" id="start">🚀 Mulai Permainan</button>
+</div>
+<div class="grid">
+<button class="btn gh" data-go="goal">🎯 Tujuan Pembelajaran</button>
+<button class="btn gh" data-go="mat">📘 Materi</button>
+<button class="btn gh" data-go="sim">🧪 Simulasi</button>
+<button class="btn gh" data-go="lb">🏆 Papan Peringkat</button>
+</div>
+</section>
+
+<section class="view" id="v-goal">
+<h2>🎯 Tujuan Pembelajaran</h2>
+<div class="grid">
+<div class="card goal"><b>1️⃣</b><div>Memahami konsep kombinasi: memilih objek <b>tanpa memperhatikan urutan</b>.</div></div>
+<div class="card goal"><b>2️⃣</b><div>Membedakan kombinasi dan permutasi pada berbagai situasi.</div></div>
+<div class="card goal"><b>3️⃣</b><div>Menggunakan rumus <span class="fr"><i>C(n,r) = </i></span><span class="fr"><i>n!</i><i>r!(n−r)!</i></span> dengan tepat.</div></div>
+<div class="card goal"><b>4️⃣</b><div>Menyelesaikan masalah kontekstual: pengurus kelas, tim lomba, paket menu.</div></div>
+</div>
+</section>
+
+<section class="view" id="v-mat">
+<div class="card">
+<h2>📘 Apa itu Kombinasi?</h2>
+<p><b>Kombinasi</b> adalah cara memilih <i>r</i> objek dari <i>n</i> objek berbeda <b>tanpa memperhatikan urutan</b>. Memilih A lalu B sama dengan memilih B lalu A.</p>
+<div class="formula"><span class="fr"><i>C(n,r) = </i></span><span class="fr"><i>n!</i><i>r!(n−r)!</i></span>, dengan 0 ≤ r ≤ n</div>
+<svg viewBox="0 0 560 170" style="width:100%;max-width:560px;display:block;margin:auto" role="img" aria-label="Memilih A dan B sama dengan B dan A">
+<g font-family="system-ui" font-weight="700" text-anchor="middle">
+<circle cx="50" cy="45" r="24" fill="#6c4cf1"/><text x="50" y="52" fill="#fff" font-size="20">A</text>
+<circle cx="110" cy="45" r="24" fill="#ff6b9d"/><text x="110" y="52" fill="#fff" font-size="20">B</text>
+<circle cx="170" cy="45" r="24" fill="#f59e0b"/><text x="170" y="52" fill="#fff" font-size="20">C</text>
+<text x="110" y="95" fill="currentColor" font-size="14">3 orang: A, B, C</text>
+<rect x="260" y="15" width="130" height="60" rx="12" fill="none" stroke="#16a34a" stroke-width="3"/>
+<text x="325" y="42" fill="currentColor" font-size="15">{A,B} = {B,A}</text><text x="325" y="62" fill="#16a34a" font-size="13">Kombinasi: 1 cara</text>
+<rect x="410" y="15" width="140" height="60" rx="12" fill="none" stroke="#dc2626" stroke-width="3"/>
+<text x="480" y="42" fill="currentColor" font-size="15">AB ≠ BA</text><text x="480" y="62" fill="#dc2626" font-size="13">Permutasi: 2 cara</text>
+<text x="280" y="135" fill="currentColor" font-size="15">Memilih 2 dari 3: C(3,2) = 3 → AB, AC, BC</text>
+<text x="280" y="158" fill="currentColor" font-size="15">Permutasi P(3,2) = 6 → AB, BA, AC, CA, BC, CB</text></g></svg>
+</div>
+<div class="card"><h2>⚖️ Kombinasi vs Permutasi</h2>
+<div class="tbl"><table><tr><th></th><th>Permutasi</th><th>Kombinasi</th></tr>
+<tr><td>Urutan</td><td>Diperhatikan</td><td>Tidak diperhatikan</td></tr>
+<tr><td>Rumus</td><td>P(n,r) = n!/(n−r)!</td><td>C(n,r) = n!/(r!(n−r)!)</td></tr>
+<tr><td>Contoh</td><td>Ketua, sekretaris, bendahara</td><td>3 anggota tim lomba</td></tr></table></div>
+<p class="mu">Hubungan: C(n,r) = P(n,r) ÷ r!</p></div>
+<div class="card"><h2>🍽️ Contoh Sehari-hari</h2>
+<p><b>Tim lomba.</b> Dari 6 siswa dipilih 3 untuk lomba cerdas cermat: C(6,3) = 6!/(3!·3!) = 20 cara.</p>
+<p><b>Paket menu.</b> Pilih 2 dari 4 lauk dan 1 dari 3 minuman: C(4,2) × C(3,1) = 6 × 3 = 18 paket.</p>
+<p><b>Sifat berguna:</b> C(n,r) = C(n,n−r), C(n,0) = C(n,n) = 1.</p>
+<button class="btn" data-go="sim">Coba di Simulasi →</button></div>
+</section>
+
+<section class="view" id="v-sim">
+<div class="card">
+<h2>🧪 Simulasi Kombinasi</h2>
+<label for="sn">Jumlah objek n: <b id="snv">4</b></label><input type="range" id="sn" min="3" max="6" value="4">
+<label for="sr">Dipilih r: <b id="srv">2</b></label><input type="range" id="sr" min="1" max="4" value="2">
+<div class="formula" id="sres"></div>
+<div id="slist"></div>
+<p class="mu" id="sperm"></p>
+</div>
+</section>
+
+<section class="view" id="v-prac">
+<div class="card">
+<h2>✏️ Latihan Soal (A–E)</h2>
+<p>Bank soal berisi 10 soal Kombinasi. Skor latihan tidak masuk papan peringkat.</p>
+<div class="stat"><span>Benar: <span id="pc">0</span></span><span>Dijawab: <span id="pt">0</span></span></div>
+<button class="btn" id="pnext">Soal Berikutnya ▶</button>
+</div>
+</section>
+
+<section class="view" id="v-game">
+<div class="stat card" style="margin-bottom:10px"><span>👤 <span id="who">-</span></span><span>⭐ Skor: <span id="sc">0</span></span><span>🎲 Lemparan: <span id="rl">0</span></span><span>📍 Kotak: <span id="ps">0</span>/36</span></div>
+<div class="game">
+<div><div class="boardw" id="boardw"></div></div>
+<div>
+<div class="card" style="text-align:center"><div class="dice" id="dice">🎲</div>
+<button class="btn alt" id="roll">Lempar Dadu</button></div>
+<div class="card"><div class="log" id="log">Tekan Lempar Dadu untuk mulai. Kotak <b>?</b> berisi soal: jawab benar +10 poin dan maju 1 kotak, atau selamat dari gigitan ular.</div>
+<div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn gh" id="endg">Akhiri &amp; Simpan</button><button class="btn gh" id="newg">Ulang</button></div></div>
+</div></div>
+</section>
+
+<section class="view" id="v-refl">
+<div class="card">
+<h2>💭 Refleksi Pembelajaran</h2>
+<label for="r1">Bagian materi yang paling mudah</label><select id="r1"></select>
+<label for="r2">Bagian materi yang paling sulit</label><select id="r2"></select>
+<label for="r3">Perbedaan permutasi dan kombinasi menurut kamu</label><textarea id="r3" rows="3"></textarea>
+<label for="r4">Strategi belajarmu selanjutnya</label><textarea id="r4" rows="3"></textarea>
+<div class="err" id="rerr"></div>
+<button class="btn" id="rsave">Tampilkan Rangkuman</button>
+<div id="rsum"></div>
+</div>
+</section>
+
+<section class="view" id="v-lb">
+<div class="card"><h2>🏆 Papan Peringkat</h2>
+<div class="tbl" id="lbt"></div>
+<button class="btn gh" id="lbreset" style="margin-top:12px">Reset Data</button></div>
+</section>
+</main>
+
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var esc=function(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML};
+var sleep=function(ms){return new Promise(function(r){setTimeout(r,ms)})};
+function fact(n){var r=1;for(var i=2;i<=n;i++)r*=i;return r}
+function C(n,r){if(r<0||r>n)return 0;return fact(n)/(fact(r)*fact(n-r))}
+function P(n,r){return fact(n)/fact(n-r)}
+
+/* NAV */
+function show(v){
+  document.querySelectorAll(".view").forEach(function(e){e.classList.toggle("on",e.id==="v-"+v)});
+  document.querySelectorAll("#nav button").forEach(function(b){b.classList.toggle("on",b.dataset.v===v)});
+  if(v==="lb")renderLB();
+  if(v==="sim")renderSim();
+  if(v==="refl")fillRefl();
+  if(v==="game"&&!player){show("home");$("err").textContent="Isi nama dan kelas dulu untuk bermain.";return}
+  window.scrollTo(0,0);
+}
+$("nav").addEventListener("click",function(e){var b=e.target.closest("button");if(b)show(b.dataset.v)});
+document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){show(b.dataset.go)}});
+
+/* STORAGE */
+var mem=[];
+function loadLB(){try{var x=JSON.parse(localStorage.getItem("kombinasi_lb")||"[]");return Array.isArray(x)?x:[]}catch(e){return mem}}
+function saveLB(a){mem=a;try{localStorage.setItem("kombinasi_lb",JSON.stringify(a))}catch(e){}}
+function renderLB(){
+  var a=loadLB().sort(function(x,y){return y.skor-x.skor}).slice(0,30);
+  if(!a.length){$("lbt").innerHTML='<p class="mu">Belum ada data. Mainkan game dulu!</p>';return}
+  var h="<table><tr><th>#</th><th>Nama</th><th>Kelas</th><th>Skor</th><th>Status</th></tr>";
+  a.forEach(function(x,i){h+="<tr><td>"+(i<3?["🥇","🥈","🥉"][i]:i+1)+"</td><td>"+esc(x.nama)+"</td><td>"+esc(x.kelas)+"</td><td><b>"+x.skor+"</b></td><td>"+(x.selesai?"✅ Selesai":"⏳ Belum selesai")+"</td></tr>"});
+  $("lbt").innerHTML=h+"</table>";
+}
+var rt;
+$("lbreset").onclick=function(){
+  var b=$("lbreset");
+  if(b.dataset.s){saveLB([]);b.dataset.s="";b.textContent="Reset Data";clearTimeout(rt);renderLB();return}
+  b.dataset.s="1";b.textContent="Yakin? Klik lagi untuk menghapus";rt=setTimeout(function(){b.dataset.s="";b.textContent="Reset Data"},4000);
+};
+
+/* SIMULASI */
+var EM=["🍎","🍌","🍇","🍊","🍓","🍉"];
+function combos(n,r){var out=[];(function go(s,cur){if(cur.length===r){out.push(cur.slice());return}for(var i=s;i<n;i++){cur.push(EM[i]);go(i+1,cur);cur.pop()}})(0,[]);return out}
+function renderSim(){
+  var n=+$("sn").value;$("sr").max=n;if(+$("sr").value>n)$("sr").value=n;var r=+$("sr").value;
+  $("snv").textContent=n;$("srv").textContent=r;
+  $("sres").innerHTML='C('+n+','+r+') = <span class="fr"><i>'+n+'!</i><i>'+r+'!·'+(n-r)+'!</i></span> = <span class="fr"><i>'+fact(n)+'</i><i>'+fact(r)+'·'+fact(n-r)+'</i></span> = <b>'+C(n,r)+'</b>';
+  $("slist").innerHTML="<p>Objek: "+EM.slice(0,n).join(" ")+"</p>"+combos(n,r).map(function(c){return '<span class="chip">'+c.join(" ")+"</span>"}).join("");
+  $("sperm").textContent="Sebagai pembanding, permutasi P("+n+","+r+") = "+P(n,r)+" (urutan dihitung), yaitu "+C(n,r)+" × "+r+"! = "+C(n,r)*fact(r)+".";
+}
+$("sn").oninput=renderSim;$("sr").oninput=renderSim;
+
+/* SOAL */
+var Q=[
+{q:"Dari 5 siswa akan dipilih 2 siswa sebagai wakil kelas. Banyak cara memilihnya adalah ...",o:["5","10","20","15","25"],a:1,s:"Urutan tidak penting, maka kombinasi. C(5,2) = 5!/(2!·3!) = (5·4)/(2·1) = 10."},
+{q:"Nilai C(6,3) adalah ...",o:["10","15","20","30","120"],a:2,s:"C(6,3) = 6!/(3!·3!) = (6·5·4)/(3·2·1) = 120/6 = 20."},
+{q:"Manakah situasi yang diselesaikan dengan kombinasi?",o:["Memilih ketua, sekretaris, bendahara dari 5 siswa","Menyusun nomor antrean 4 siswa","Menyusun PIN 4 angka berbeda","Memilih 3 anggota tim lomba dari 8 siswa","Menyusun 5 foto berjajar"],a:3,s:"Memilih anggota tim tidak memperhatikan urutan (kombinasi). Pilihan lain menggunakan jabatan atau urutan sehingga berupa permutasi."},
+{q:"Nilai C(8,2) adalah ...",o:["28","16","24","36","56"],a:0,s:"C(8,2) = 8!/(2!·6!) = (8·7)/2 = 28."},
+{q:"Nilai C(7,0) + C(7,7) adalah ...",o:["14","7","0","1","2"],a:4,s:"C(n,0) = 1 dan C(n,n) = 1, jadi 1 + 1 = 2."},
+{q:"Sebuah tim lomba terdiri atas 4 orang dari 7 siswa. Banyak tim yang mungkin adalah ...",o:["28","30","40","35","210"],a:3,s:"C(7,4) = C(7,3) = (7·6·5)/(3·2·1) = 210/6 = 35."},
+{q:"Sebuah paket makan terdiri atas 2 lauk dari 5 lauk dan 1 minuman dari 3 minuman. Banyak paket berbeda adalah ...",o:["15","30","25","45","60"],a:1,s:"C(5,2) = 10 dan C(3,1) = 3. Aturan perkalian: 10 × 3 = 30."},
+{q:"Nilai C(10,8) adalah ...",o:["40","80","45","90","20"],a:2,s:"C(10,8) = C(10,2) = (10·9)/(2·1) = 45."},
+{q:"Dari 6 putri dan 4 putra dipilih 2 putri dan 1 putra untuk menjadi panitia. Banyak cara memilih adalah ...",o:["60","24","80","10","120"],a:0,s:"C(6,2) = 15 dan C(4,1) = 4, sehingga 15 × 4 = 60."},
+{q:"Jika C(n,2) = 21, maka nilai n adalah ...",o:["5","6","7","8","9"],a:2,s:"C(n,2) = n(n−1)/2 = 21, maka n(n−1) = 42 = 7·6, jadi n = 7."}
+];
+var LET=["A","B","C","D","E"],pool=[];
+function pick(){if(!pool.length)pool=Q.map(function(_,i){return i});return Q[pool.splice(Math.floor(Math.random()*pool.length),1)[0]]}
+function ask(q,cb){
+  var h='<h3 style="margin-top:0;color:var(--pr)">Soal Kombinasi</h3><p>'+esc(q.q)+'</p>';
+  q.o.forEach(function(t,i){h+='<button class="opt" data-i="'+i+'"><b>'+LET[i]+'.</b> '+esc(t)+'</button>'});
+  h+='<div id="fb"></div>';$("mbox").innerHTML=h;$("modal").classList.add("on");
+  var done=false;
+  $("mbox").onclick=function(e){
+    var b=e.target.closest(".opt");if(!b||done)return;done=true;var i=+b.dataset.i,ok=i===q.a;
+    $("mbox").querySelectorAll(".opt").forEach(function(x){x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("ok")});
+    if(!ok)b.classList.add("no");
+    $("fb").innerHTML='<p style="font-weight:700;color:var(--'+(ok?"ok":"no")+')">'+(ok?"✅ Benar! +10 poin":"❌ Belum tepat. Jawaban: "+LET[q.a])+'</p><div class="log"><b>Pembahasan:</b> '+esc(q.s)+'</div><button class="btn" id="lanjut" style="margin-top:10px">Lanjut</button>';
+    $("lanjut").onclick=function(){$("modal").classList.remove("on");cb(ok)};
+  };
+}
+var pc=0,pt=0;
+$("pnext").onclick=function(){ask(pick(),function(ok){pt++;if(ok)pc++;$("pc").textContent=pc;$("pt").textContent=pt})};
+
+/* PAPAN */
+var L={4:14,9:22,17:28},S={16:6,27:11,33:19,35:24},isQ=function(n){return n%3===2&&n<36};
+function pt2(n){var i=n-1,r=Math.floor(i/6),c=r%2?5-i%6:i%6;return[(c+.5)*100,(5-r+.5)*100]}
+function board(){
+  var s='<svg viewBox="0 0 600 600" role="img" aria-label="Papan ular tangga 6x6">';
+  for(var n=1;n<=36;n++){var p=pt2(n);
+    s+='<rect x="'+(p[0]-50)+'" y="'+(p[1]-50)+'" width="100" height="100" class="'+(isQ(n)?"cellq":((n+Math.floor((n-1)/6))%2?"c0":"c1"))+'" stroke="#b8b0e8" stroke-width="1"/>';
+    s+='<text x="'+(p[0]-44)+'" y="'+(p[1]-30)+'" font-size="18" font-weight="700" fill="#6c4cf1" font-family="system-ui">'+n+'</text>';
+    if(isQ(n))s+='<text x="'+(p[0]+10)+'" y="'+(p[1]+28)+'" font-size="48" font-weight="800" fill="#ff6b9d" opacity=".5" text-anchor="middle" font-family="system-ui">?</text>';
+  }
+  s+='<text x="'+(pt2(36)[0])+'" y="'+(pt2(36)[1]+22)+'" font-size="40" text-anchor="middle">🏁</text>';
+  Object.keys(L).forEach(function(k){
+    var a=pt2(+k),b=pt2(L[k]),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),ux=-dy/len*11,uy=dx/len*11;
+    s+='<g stroke="#a16207" stroke-linecap="round" opacity=".92"><line x1="'+(a[0]+ux)+'" y1="'+(a[1]+uy)+'" x2="'+(b[0]+ux)+'" y2="'+(b[1]+uy)+'" stroke-width="6"/><line x1="'+(a[0]-ux)+'" y1="'+(a[1]-uy)+'" x2="'+(b[0]-ux)+'" y2="'+(b[1]-uy)+'" stroke-width="6"/>';
+    for(var t=.08;t<1;t+=.9*28/len){var x=a[0]+dx*t,y=a[1]+dy*t;s+='<line x1="'+(x+ux)+'" y1="'+(y+uy)+'" x2="'+(x-ux)+'" y2="'+(y-uy)+'" stroke-width="4"/>'}
+    s+='</g>';
+  });
+  var cols=["#16a34a","#dc2626","#7c3aed","#ea580c"],ci=0;
+  Object.keys(S).forEach(function(k){
+    var a=pt2(+k),b=pt2(S[k]),dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy),px=-dy/len*50,py=dx/len*50,col=cols[ci++%4];
+    var d='M'+a[0]+' '+a[1]+' C'+(a[0]+dx*.33+px)+' '+(a[1]+dy*.33+py)+' '+(a[0]+dx*.66-px)+' '+(a[1]+dy*.66-py)+' '+b[0]+' '+b[1];
+    s+='<path d="'+d+'" fill="none" stroke="'+col+'" stroke-width="16" stroke-linecap="round" opacity=".88"/><path d="'+d+'" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="3 14" stroke-linecap="round" opacity=".7"/>';
+    s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="17" fill="'+col+'"/><circle cx="'+(a[0]-6)+'" cy="'+(a[1]-4)+'" r="4" fill="#fff"/><circle cx="'+(a[0]+6)+'" cy="'+(a[1]-4)+'" r="4" fill="#fff"/><circle cx="'+(a[0]-6)+'" cy="'+(a[1]-4)+'" r="2" fill="#000"/><circle cx="'+(a[0]+6)+'" cy="'+(a[1]-4)+'" r="2" fill="#000"/><circle cx="'+b[0]+'" cy="'+b[1]+'" r="8" fill="'+col+'"/>';
+  });
+  $("boardw").innerHTML=s+'</svg><div class="token" id="tok"></div>';
+}
+
+/* GAME */
+var player=null,pos=0,score=0,rolls=0,busy=false,done=false,saved=false;
+function say(t){$("log").innerHTML=t}
+function setTok(n,slow){var t=$("tok"),p=pt2(Math.max(n,1));t.classList.toggle("slow",!!slow);t.style.left=(p[0]/6)+"%";t.style.top=(p[1]/6)+"%";$("ps").textContent=n}
+function hud(){$("sc").textContent=score;$("rl").textContent=rolls}
+function newGame(){pos=0;score=0;rolls=0;busy=false;done=false;saved=false;board();$("tok").textContent=(player.nama[0]||"?").toUpperCase();setTok(0);hud();$("roll").disabled=false;$("dice").textContent="🎲";say("Permainan baru dimulai. Tekan Lempar Dadu!")}
+function save(fin){
+  if(saved||!player)return;saved=true;var a=loadLB();a.push({nama:player.nama,kelas:player.kelas,skor:score,selesai:!!fin});saveLB(a);
+}
+async function roll(){
+  if(busy||done)return;busy=true;$("roll").disabled=true;var d=$("dice");d.classList.add("spin");
+  for(var i=0;i<9;i++){d.textContent=String.fromCharCode(0x2680+Math.floor(Math.random()*6));await sleep(70)}
+  d.classList.remove("spin");var v=1+Math.floor(Math.random()*6);d.textContent=String.fromCharCode(0x2680+v-1);rolls++;hud();
+  say("Dadu menunjukkan <b>"+v+"</b>.");
+  for(var k=0;k<v&&pos<36;k++){pos++;setTok(pos);await sleep(260)}
+  await land();
+}
+async function land(){
+  if(pos<36&&isQ(pos)){
+    say("Kotak tantangan! Jawab soal untuk bonus.");await sleep(300);
+    var ok=await new Promise(function(r){ask(pick(),r)});
+    if(ok){score+=10;hud();
+      if(S[pos]){say("✅ Benar! Kamu selamat dari gigitan ular 🛡️");await sleep(500)}
+      else if(L[pos]){say("✅ Benar! +10 poin. Tangga menantimu!");await sleep(500)}
+      else{say("✅ Benar! +10 poin dan bonus maju 1 kotak.");pos=Math.min(pos+1,36);setTok(pos);await sleep(500)}
+      if(S[pos]&&!isQ(pos)){}
+    }else say("❌ Belum tepat, tidak ada bonus.");
+  }
+  if(L[pos]){say("🪜 Naik tangga dari "+pos+" ke "+L[pos]+"! +5 poin");pos=L[pos];score+=5;setTok(pos,true);$("boardw").classList.add("fx");await sleep(1100);$("boardw").classList.remove("fx")}
+  else if(S[pos]&&!(isQ(pos)&&lastOK())){say("🐍 Digigit ular! Turun dari "+pos+" ke "+S[pos]+".");pos=S[pos];setTok(pos,true);await sleep(1100)}
+  hud();
+  if(pos>=36){score+=50;hud();done=true;save(true);setTok(36);fin();return}
+  busy=false;$("roll").disabled=false;
+}
+var lok=false;
+function lastOK(){return lok}
+var _ask=ask;ask=function(q,cb){_ask(q,function(ok){lok=ok;cb(ok)})};
+function fin(){
+  $("mbox").onclick=null;
+  $("mbox").innerHTML='<h3 style="margin-top:0;color:var(--pr)">🎉 Selamat, '+esc(player.nama)+'!</h3><p>Kamu mencapai kotak 36 dengan skor <b>'+score+'</b> dalam '+rolls+' lemparan. Skor tersimpan di papan peringkat.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="f1">💭 Isi Refleksi</button><button class="btn gh" id="f2">🏆 Peringkat</button><button class="btn gh" id="f3">Main Lagi</button></div>';
+  $("modal").classList.add("on");
+  $("f1").onclick=function(){$("modal").classList.remove("on");show("refl")};
+  $("f2").onclick=function(){$("modal").classList.remove("on");show("lb")};
+  $("f3").onclick=function(){$("modal").classList.remove("on");newGame()};
+}
+$("roll").onclick=roll;
+$("endg").onclick=function(){if(rolls>0&&!done){save(false);say("Skor "+score+" disimpan (belum selesai). Cek Papan Peringkat.")}else say("Belum ada lemparan untuk disimpan.")};
+$("newg").onclick=function(){if(busy)return;if(rolls>0&&!done)save(false);newGame()};
+$("start").onclick=function(){
+  var n=$("nm").value.trim(),k=$("kl").value.trim();
+  if(!n||!k){$("err").textContent="Nama dan kelas wajib diisi.";return}
+  $("err").textContent="";player={nama:n,kelas:k};$("who").textContent=n+" ("+k+")";newGame();show("game");
+};
+
+/* REFLEKSI */
+var TOP=["Pengertian kombinasi","Beda permutasi dan kombinasi","Rumus C(n,r)","Soal kontekstual","Simulasi"];
+function fillRefl(){if($("r1").options.length)return;[ "r1","r2"].forEach(function(id){$(id).innerHTML=TOP.map(function(t){return "<option>"+t+"</option>"}).join("")});$("r2").selectedIndex=3}
+$("rsave").onclick=function(){
+  if(!$("r3").value.trim()||!$("r4").value.trim()){$("rerr").textContent="Lengkapi semua isian refleksi.";return}
+  $("rerr").textContent="";
+  $("rsum").innerHTML='<div class="log" style="margin-top:14px"><b>Rangkuman Refleksi'+(player?" "+esc(player.nama):"")+'</b><br>✅ Paling mudah: '+esc($("r1").value)+'<br>⚠️ Paling sulit: '+esc($("r2").value)+'<br>🔀 Permutasi vs kombinasi: '+esc($("r3").value)+'<br>📚 Strategi belajar: '+esc($("r4").value)+'</div>';
+};
+renderSim();
+})();
+</script>
+</body>
+</html>
